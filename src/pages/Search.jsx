@@ -13,7 +13,7 @@ function Search() {
 
   const quickTags = ['Avengers', 'Batman', 'Inception', 'Interstellar', 'Spider-Man']
 
-  // Load default results when the Search page opens
+
   useEffect(() => {
     fetchMovies('Avengers')
   }, [])
@@ -61,7 +61,7 @@ function Search() {
       <div className='container py-5'>
         <h2 className='text-center text-white fw-bold mb-4'>Search Movies</h2>
 
-        {/* Search Bar */}
+       
         <form
           onSubmit={handleSearch}
           className='input-group mb-3 mx-auto'
@@ -82,13 +82,15 @@ function Search() {
           </button>
         </form>
 
-        {/* Quick Search Buttons */}
+       
         <div className='d-flex flex-wrap justify-content-center gap-2 mb-5'>
           {quickTags.map((tag) => (
             <button
               key={tag}
               type='button'
-              className='btn btn-sm btn-outline-light rounded-pill px-3'
+              className={`btn btn-sm px-3 ${
+                query === tag ? 'btn-warning fw-semibold' : 'btn-dark border-secondary text-light'
+              }`}
               onClick={() => {
                 setQuery(tag)
                 fetchMovies(tag)
@@ -99,7 +101,7 @@ function Search() {
           ))}
         </div>
 
-        {/* Loading Spinner */}
+      
         {loading && (
           <div className='text-center my-5'>
             <div className='spinner-border text-warning' role='status'>
@@ -108,10 +110,10 @@ function Search() {
           </div>
         )}
 
-        {/* Error Message */}
+       
         {error && <p className='text-center text-danger fw-semibold my-4'>{error}</p>}
 
-        {/* Movie Grid */}
+  
         {!loading && movies.length > 0 && (
           <div className='row g-4'>
             {movies.map((movie) => (
