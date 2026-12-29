@@ -1,4 +1,3 @@
-
 import { Route, Routes, useParams } from 'react-router-dom'
 import './App.css'
 import Header from './components/Header'
@@ -10,23 +9,20 @@ import MovieDetails from './pages/MovieDetails'
 import { useState } from 'react'
 
 function App() {
-
- 
   return (
     <>
-    
-  <div className="d-flex flex-column min-vh-100">
-      <Header />
-      <main className="flex-grow-1">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/search" element={<Search />} />
-          <Route path="/movie/:id" element={<MovieDetails />} />
-        </Routes>
-      </main>
-      <Footer />
-    </div>
-    <ToastContainer position='top-center' autoClose={3000} theme='colored'/>
+      <div className='min-vh-100 d-flex flex-column' style={{ backgroundColor: '#111111' }}>
+        <Header />
+        <main className='flex-grow-1 d-flex flex-column'>
+          <Routes>
+            <Route path='/' element={<Home />} />
+            <Route path='/search' element={<Search />} />
+            <Route path='/movie/:id' element={<MovieDetails />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+      <ToastContainer position='top-center' autoClose={3000} theme='colored' />
     </>
   )
 }
